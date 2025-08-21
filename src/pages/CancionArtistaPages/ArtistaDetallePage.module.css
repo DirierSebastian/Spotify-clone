@@ -1,0 +1,236 @@
+.container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  padding-top: 60px;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  color: white;
+  overflow-y: auto;
+  margin-bottom: 60px;
+}
+
+.albumSection {
+  padding: 60px;
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 120px;
+}
+
+.albumHeader {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.albumCover {
+  width: 30%;
+  min-width: 180px;
+  aspect-ratio: 1 / 1;
+  background: black;
+  border-radius: 8px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.albumImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.albumDetails {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 200px;
+}
+
+.artistBadge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.verifiedIcon {
+  width: 24px;
+  height: 24px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+.albumTitle {
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  word-break: break-word;
+}
+
+.albumMeta {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.trackList {
+  margin-top: 32px;
+}
+
+.trackItem {
+  display: grid;
+  grid-template-columns: 48px 1fr 96px;
+  gap: 16px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+
+.trackItem:hover {
+  background: #1f2937;
+}
+
+.trackInfo h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.trackInfo p {
+  margin: 0;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.trackDuration {
+  text-align: right;
+  font-size: 14px;
+}
+
+/* Skeleton */
+.albumCoverSkeleton,
+.artistBadgeSkeleton,
+.albumTitleSkeleton,
+.albumMetaSkeleton,
+.trackItemSkeleton {
+  background-color: #333;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+.albumCoverSkeleton {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(34, 197, 94, 0.3);
+}
+
+.artistBadgeSkeleton {
+  width: 120px;
+  height: 20px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.albumTitleSkeleton {
+  width: 300px;
+  height: 48px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.albumMetaSkeleton {
+  width: 200px;
+  height: 18px;
+  border-radius: 8px;
+}
+
+.trackItemSkeleton {
+  height: 48px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .mainContent {
+    margin-left: 0;
+  }
+
+  .albumHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .albumCover {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .albumTitle {
+
+    
+    font-size: 40px;
+  }
+
+  .albumSection {
+    padding: 20px;
+    padding-bottom: 100px;
+  }
+
+  .trackItem {
+    grid-template-columns: 32px 1fr 60px;
+    gap: 8px;
+    padding: 6px 12px;
+  }
+
+  .trackInfo h3 {
+    font-size: 14px;
+  }
+
+  .trackInfo p {
+    font-size: 11px;
+  }
+
+  .trackDuration {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .albumTitle {
+    font-size: 32px;
+  }
+
+  .trackItem {
+    grid-template-columns: 28px 1fr 50px;
+    padding: 6px 10px;
+  }
+
+  .trackInfo h3 {
+    font-size: 13px;
+  }
+
+  .trackInfo p {
+    font-size: 10px;
+  }
+}
